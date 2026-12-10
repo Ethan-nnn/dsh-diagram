@@ -6,10 +6,10 @@
 
 ## 发布身份与仓库
 
-- GitHub 仓库：`https://github.com/hanzhangzzz/dsh-diagram`。
+- GitHub 仓库：`https://github.com/Ethan-nnn/dsh-diagram`。
 - npm 包：`dsh-diagram`。
-- GitHub commit 的 author 和 committer 必须是 `huajuan404 <258429709+huajuan404@users.noreply.github.com>`。
-- 推送或创建 Release 前运行 `gh api user --jq '{login,id}'`，只有返回 `huajuan404` 和 `258429709` 才能继续。
+- GitHub commit 的 author 和 committer 必须是 `Ethan-nnn <365064911+Ethan-nnn@users.noreply.github.com>`。
+- 推送或创建 Release 前运行 `gh api user --jq '{login,id}'`，只有返回 `Ethan-nnn` 和 `365064911` 才能继续。
 - npm 发布前运行 `npm whoami`；当前公开包 maintainer 是 `hanzhangz`。账号不匹配时停止，不要尝试换账号或改变 package ownership。
 - 不得 force-push 已发布分支或移动已发布 tag。版本有问题时发布新 patch 版本。
 
@@ -228,8 +228,8 @@ test ! -e lib/index.js.map
 1. 确认工作树只包含本次文件，设置并核验 GitHub 身份：
 
    ```sh
-   git config user.name huajuan404
-   git config user.email 258429709+huajuan404@users.noreply.github.com
+   git config user.name Ethan-nnn
+   git config user.email 365064911+Ethan-nnn@users.noreply.github.com
    gh api user --jq '{login,id}'
    npm whoami
    ```
@@ -238,7 +238,7 @@ test ! -e lib/index.js.map
 3. 运行完整测试、双重 audit 和 bundle，然后只 pack 一次。把该 tarball 显式传给 smoke。公开包必须是预构建、无安装期执行的 artifact；当前 smoke 会拒绝 `build`、`preinstall`、`install`、`postinstall`、`prepare` 和 `prepack`。不要增加其他 npm lifecycle 自动化；如果确有必要，先更新发布设计和 tarball 门禁。
 4. 检查 `package.json.files` allowlist。tarball 可以包含 `lib/`、bundle patch、双语 README、DESIGN、LICENSE、第三方 notices；不得包含源码、测试、build scripts、lockfile、sourcemap、环境文件或 node_modules。
 5. smoke 通过后对同一 tarball 计算 `shasum -a 256`。从 pack 到 npm publish 和 GitHub Release 之间不要重新构建。
-6. 提交并推送 release commit；commit author/committer 必须是 huajuan404。创建指向该 commit 的 `vX.Y.Z` tag。当前 release tags 是 lightweight、commit 未签名；只能核验 tag ref、commit SHA 和 author/committer，不能声称 tag 已签名。
+6. 提交并推送 release commit；commit author/committer 必须是 Ethan-nnn。创建指向该 commit 的 `vX.Y.Z` tag。当前 release tags 是 lightweight、commit 未签名；只能核验 tag ref、commit SHA 和 author/committer，不能声称 tag 已签名。
 7. 用最终 tarball 发布 npm，再把同一字节文件和 `.sha256` 上传到 GitHub Release。不要分别重新 pack。
 8. 下载两个公开来源并比较 SHA-256；确认 `npm view dsh-diagram@latest`、GitHub latest Release、tag SHA 和 `origin/master` 一致。
 9. 从公开 npm 建全新隔离 profile，真实执行 add、dump-config、update、Web 启动、浏览器加载和 remove，并在桌面版插件页安装同一显式版本。不能用本地 `lib/` 或旧 profile 代替。发布当天用显式 `dsh-diagram@X.Y.Z`（pnpm 11 的 `minimumReleaseAge` 会让 `@latest` 在 24 小时内解析到上一版，见踩坑 12）。
