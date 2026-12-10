@@ -18,7 +18,7 @@
 新环境只需要本仓库和公开 npm 依赖，不依赖相邻的 DSH 源码 checkout：
 
 ```sh
-git clone https://github.com/hanzhangzzz/dsh-diagram.git
+git clone https://github.com/Ethan-nnn/dsh-diagram.git
 cd dsh-diagram
 pnpm --version
 pnpm install --frozen-lockfile
